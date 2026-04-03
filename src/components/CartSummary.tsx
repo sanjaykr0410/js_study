@@ -1,8 +1,47 @@
-.cart-summary {import { useCart } from '../context/CartContext'
+import { useCart } from '../context/CartContext'
+import './CartSummary.css'
 
+interface CartSummaryProps {
+  onCheckout?: () => void
+}
 
+const CartSummary = ({ onCheckout }: CartSummaryProps) => {
+  const { cart, getTotal, clearCart } = useCart()
 
+  if (cart.length === 0) {
+    return null
+  }
 
+  const subtotal = getTotal()
+  const tax = subtotal * 0.08
+  const total = subtotal + tax
+
+  return (
+    <div className="cart-summary">
+      <h2>Order Summary</h2>
+      <div className="summary-row">
+        <span>Subtotal:</span>
+        <span>${subtotal.toFixed(2)}</span>
+      </div>
+      <div className="summary-row">
+        <span>Tax (8%):</span>
+        <span>${tax.toFixed(2)}</span>
+      </div>
+      <div className="summary-row total-row">
+        <span>Total:</span>
+        <span>${total.toFixed(2)}</span>
+      </div>
+      <button className="btn-checkout" onClick={onCheckout}>
+        Proceed to Checkout
+      </button>
+      <button className="btn-continue" onClick={clearCart}>
+        Clear Cart
+      </button>
+    </div>
+  )
+}
+
+export default CartSummary
 
 
 

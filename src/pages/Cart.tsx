@@ -1,14 +1,15 @@
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import CartItems from '../components/CartItems'
 import CartSummary from '../components/CartSummary'
 import { useCart } from '../context/CartContext'
 import './Cart.css'
 
 const CartPage = () => {
+  const navigate = useNavigate()
   const { cart } = useCart()
 
   const handleCheckout = () => {
-    alert('Checkout feature coming soon!')
+    navigate('/checkout')
   }
 
   return (
